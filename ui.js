@@ -177,6 +177,10 @@ function processAnswerElements(answerElements, index) {
 
 const TOAST_MS = 7000; // how long the answer stays on screen
 
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.getElementById("__nt")?.remove();
+});
+
 function showToast(text) {
   document.getElementById("__nt")?.remove(); // never stack toasts
   const t = document.createElement("div");
@@ -190,7 +194,7 @@ function showToast(text) {
     zIndex: "2147483647",
     font: "10px/1.25 system-ui, sans-serif",
     color: "#999",
-    opacity: "0.35",
+    opacity: "0.6",
     pointerEvents: "none",
     whiteSpace: "pre-wrap",
     transition: "opacity 0.4s",
